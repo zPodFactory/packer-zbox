@@ -9,11 +9,11 @@ Opinionated Linux Appliance setup for my personal use.
 My personal *all-in-one* VM for dev and testing.
 
 - Fancy zsh prompt shell (oh-my-zsh/posh/custom theme, tmux with catppuccin, true-color support)
-- Pre-configured apt sources lists for docker, kubernetes, hashicorp, tailscale, netbird, cloudflare tunnel, mise
+- Pre-configured apt sources lists for docker, kubernetes, hashicorp, tailscale, netbird, cloudflare tunnel, mise, [charm](https://charm.land/) (`glow`, `gum`, `vhs`, `freeze`, ...)
 - LVM2 based storage configuration (first boot grows root via `zbox-init`; `zbox-init.sh --extend-disk` runs storage expansion only)
 - **zBoxTUI** on **tty1** (kmscon DCUI) — see [docs/zboxtui-integration.md](docs/zboxtui-integration.md) and [zBoxTUI INSTALL.md](https://github.com/zPodFactory/zBoxTUI/blob/main/INSTALL.md)
 - Dotfiles management with [chezmoi](https://chezmoi.io/) (runtime version manager [mise](https://mise.jdx.dev/) is not preinstalled, but its apt repo is ready: `apt install mise`)
-- Various misc tools (`bat`, `eza`, `fzf`, `ripgrep`, `htop`, `duf`, `fx`, `gping`, `doggo`, `snitch`, `witr`, `ttl`, `xfr`, `surge`, `cull`, `atuin`, `zoxide`, ...)
+- Various misc tools (`bat`, `eza`, `fzf`, `ripgrep`, `htop`, `btop`, `lnav`, `delta`, `xh`, `duf`, `fx`, `gping`, `doggo`, `snitch`, `witr`, `ttl`, `xfr`, `surge`, `cull`, `atuin`, `zoxide`, ...)
 
 Easily deploy the appliance using the provided `OVF Properties` or `cloud-init` configuration.
 
@@ -25,7 +25,8 @@ Latest builds are available here:
 - https://cloud.tsugliani.fr/ova/zbox-13.7.1.ova 
 
 What changed in each version: [GitHub releases](https://github.com/zPodFactory/packer-zbox/releases)
-(one per Debian point release, `v13.7` is the zBox built on Debian 13.7) or [CHANGELOG.md](CHANGELOG.md).
+(one per Debian point release, `v13.7` is the zBox built on Debian 13.7; a third digit (`v13.7.1`)
+is a rebuild of the same Debian release, take the highest) or [CHANGELOG.md](CHANGELOG.md).
 
 
 ## Deployment examples

@@ -9,11 +9,11 @@
 apt-get update
 apt-get install -y \
   ca-certificates \
-  gnupg \
-  lsb-release
+  gnupg
 
-# Detect Debian codename
-debian_codename=$(lsb_release -cs)
+# Detect Debian codename (VERSION_CODENAME) and version (VERSION_ID, used for Microsoft)
+source /etc/os-release
+debian_codename="${VERSION_CODENAME}"
 
 # Create folder for all new added APT repositories GPG Signing Keys
 mkdir -m 0755 -p /etc/apt/keyrings
@@ -89,8 +89,6 @@ echo "deb [signed-by=/etc/apt/keyrings/cloudflare-main.gpg] https://pkg.cloudfla
 ##
 # https://learn.microsoft.com/en-us/linux/packages
 
-source /etc/os-release
-
 curl -fsSL -o packages-microsoft-prod.deb \
   "https://packages.microsoft.com/config/debian/${VERSION_ID}/packages-microsoft-prod.deb"
 
@@ -107,6 +105,18 @@ curl -fSs https://mise.en.dev/gpg-key.pub | gpg --dearmor -o /etc/apt/keyrings/m
 # Add Mise official repository
 echo "deb [signed-by=/etc/apt/keyrings/mise.gpg] https://mise.en.dev/deb stable main" \
 | tee /etc/apt/sources.list.d/mise.list
+
+
+##
+## Charm (glow, gum, vhs, freeze, mods, ...)
+## https://github.com/charmbracelet
+##
+
+curl -fsSL https://repo.charm.sh/apt/gpg.key | gpg --dearmor -o /etc/apt/keyrings/charm.gpg
+
+# Add Charm official repository
+echo "deb [signed-by=/etc/apt/keyrings/charm.gpg] https://repo.charm.sh/apt/ * *" \
+| tee /etc/apt/sources.list.d/charm.list
 
 
 

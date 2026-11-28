@@ -8,7 +8,7 @@
 echo '> zBox Settings...'
 
 echo '> Installing resolvconf...'
-apt-get install -y resolvconf-admin
+apt-get install -y resolvconf
 echo "nameserver 1.1.1.1" > /etc/resolv.conf
 echo ""
 

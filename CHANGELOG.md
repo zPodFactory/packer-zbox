@@ -23,6 +23,51 @@ tag, a var file that does not exist yet, and any string from the local `.release
 
 ## [Unreleased]
 
+### Changed
+
+- **Built on Debian 13.8.** `zbox-13.8.json` takes the 13.8.0 netinst ISO, so a fresh deploy
+  starts with the 13.8 point release fixes and security updates already in the image.
+
+- **Charm apt repository is preconfigured.** `apt install glow` (or `gum`, `vhs`, `freeze`,
+  `mods`, ...) works out of the box; nothing from it is installed by default.
+
+- **Newer tools replace dated ones.** `lnav` replaces `ccze` and `colortail` (one log viewer
+  that also reads the journal), `delta` replaces `colordiff` and is the git pager for every
+  user (ANSI look: the terminal's own colors, no red/green backgrounds; line numbers in red
+  and green mark what changed, and changed lines keep their syntax highlighting), `xh` replaces `httpie` (same syntax, `http` is an alias for it), `netcat-openbsd`
+  replaces `netcat-traditional` (Unix sockets, proxies), and `btop` joins `htop`. `diff` is
+  now GNU diff with `--color=auto`.
+
+- **Shells start faster.** `.zshrc` no longer runs a second, uncached `compinit` on every shell
+  (its cache check used macOS `stat` syntax); oh-my-zsh's own one is enough.
+
+- **catppuccin/tmux 2.3.2 and Nerd Fonts 3.5.1** (were 2.1.3 and 3.3.0).
+
+- **`ssh-forget <host>`** drops a host's saved SSH keys (`ssh-keygen -R`), for lab VMs
+  redeployed on the same IP or name.
+
+- **zBox shell helpers**, so nobody has to remember the paths: `zbox-log` (first-boot log),
+  `zbox-extend-disk` (grow root after enlarging the disk), `zboxtui-on` / `zboxtui-off`,
+  `zbox-update` (apt full-upgrade, then `mise upgrade` when mise is installed) and `ports`
+  (`ss -tulpn`).
+
+- **`tree` is `eza --tree`** (with icons over SSH and on kmscon); the `tree` package is gone.
+
+- **No more "Failed to extend partition" when the disk is already full size.** First boot and
+  `zbox-extend-disk` now say there is nothing to extend, show the disk usage, and succeed.
+
+- **`zoxide` and `atuin` come from Debian** (`/usr/bin`) instead of their `curl | sh`
+  installers (`/usr/local/bin`): two fewer remote scripts in the build, same `z` and history
+  search in the shell.
+
+### Removed
+
+- `speedometer` (`btop` shows interface traffic) and `bridge-utils` (`brctl` is deprecated;
+  `ip link` and `bridge` from iproute2 do the same).
+
+- The unused tmux plugin manager (`tpm`) and its `~/.tmux/plugins` symlinks: catppuccin is
+  loaded directly by `tmux.conf`.
+
 ## [13.7.1] — 2026-10-10
 
 ### Changed

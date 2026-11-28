@@ -13,7 +13,7 @@ packer-zbox is a Packer-based project that builds a customized Debian Linux VM a
 ./build-zbox.sh
 
 # The build script runs:
-# packer build --var-file="zbox-builder.json" --var-file="zbox-13.7.json" zbox.json
+# packer build --var-file="zbox-builder.json" --var-file="zbox-13.8.json" zbox.json
 ```
 
 **Prerequisites:**
@@ -25,7 +25,7 @@ packer-zbox is a Packer-based project that builds a customized Debian Linux VM a
 ### Packer Configuration
 
 - `zbox.json` - Main Packer template defining the VMware ISO builder, provisioners, and post-processors
-- `zbox-X.Y.json` - Version-specific variables (Debian version, ISO URL, checksums); current build uses **`zbox-13.7.json`**
+- `zbox-X.Y.json` - Version-specific variables (Debian version, ISO URL, checksums); current build uses **`zbox-13.8.json`**
 - `zbox-builder.json` - Builder environment config (ESXi host, credentials, datastore)
 
 ### Build Flow
@@ -33,7 +33,7 @@ packer-zbox is a Packer-based project that builds a customized Debian Linux VM a
 1. **Boot & Install**: Packer boots Debian netinst ISO on ESXi, uses `http/preseed.cfg` for automated installation with LVM partitioning
 2. **Provisioning**: Runs shell scripts from `scripts/` in order:
    - `zbox-update.sh` - apt update and upgrade to latest packages
-   - `zbox-apt.sh` - Adds third-party repos (Docker, Hashicorp, Kubernetes, Tailscale, Netbird, Cloudflare Tunnel)
+   - `zbox-apt.sh` - Adds third-party repos (Docker, Hashicorp, Kubernetes, Tailscale, Netbird, Cloudflare Tunnel, Charm)
    - `zbox-system.sh` - Installs system utilities (jq, bat, duf, eza, fzf, ripgrep, htop, fx, chezmoi, etc.), cloud-init, and **`/sbin/zbox-zboxtui-setup.sh --install`**
    - `zbox-network.sh` - Installs network utilities (gping, doggo, tcpdump, wireguard, snitch, witr, ttl, xfr, surge, etc.)
    - `zbox-storage.sh` - Installs storage utilities (lftp, cull)
@@ -83,7 +83,7 @@ To create a new version:
 
 ## Releases
 
-- Versions follow the Debian point release: `zbox-13.7.json` is tag `v13.7` is release `v13.7`.
+- Versions follow the Debian point release: `zbox-13.8.json` is tag `v13.8` is release `v13.8`.
 - Every change gets a line under `[Unreleased]` in `CHANGELOG.md`: what changed for the person
   deploying the appliance, and why in a clause.
 - A release is one command: `python3 tools/release.py X.Y --push` (`--dry-run` first). Create `zbox-X.Y.json`

@@ -12,7 +12,11 @@ TMUX_PLUGINS_DIR="/usr/share/tmux/plugins"
 
 echo '> Installing zBox Shell...'
 
-apt-get install -y zsh
+# zoxide and atuin from Debian (in /usr/bin; .zshrc finds both through $PATH)
+apt-get install -y \
+  zsh \
+  zoxide \
+  atuin
 
 # Set zsh as default shell for new users
 sed -i 's|SHELL=/bin/sh|SHELL=/bin/zsh|' /etc/default/useradd
@@ -44,28 +48,13 @@ rm -vf /tmp/themes.zip
 
 echo '> Installing tmux plugins globally...'
 mkdir -p $TMUX_PLUGINS_DIR/catppuccin
-git clone -b v2.1.3 https://github.com/catppuccin/tmux.git $TMUX_PLUGINS_DIR/catppuccin/tmux
-git clone https://github.com/tmux-plugins/tpm $TMUX_PLUGINS_DIR/tpm
+git clone -b v2.3.2 https://github.com/catppuccin/tmux.git $TMUX_PLUGINS_DIR/catppuccin/tmux
 
-
-echo '> Installing zoxide...'
-curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | zsh -s -- --bin-dir=/usr/local/bin --man-dir=/usr/local/share/man
-
-
-echo '> Installing atuin globally...'
-# Install atuin binary to /usr/local/bin instead of per-user
-curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | ATUIN_NO_MODIFY_PATH=1 ATUIN_INSTALL_DIR=/usr/local/bin sh -s -- --non-interactive
 
 echo '> Setting up /etc/skel for new users...'
 # Create symlinks in /etc/skel so new users get the configuration
 ln -s $OMZ_DIR /etc/skel/.oh-my-zsh
 ln -s $POSH_THEMES_DIR /etc/skel/.poshthemes
-
-# Create tmux plugin symlinks
-mkdir -p /etc/skel/.config/tmux
-ln -s $TMUX_PLUGINS_DIR /etc/skel/.config/tmux/plugins
-mkdir -p /etc/skel/.tmux
-ln -s $TMUX_PLUGINS_DIR /etc/skel/.tmux/plugins
 
 # Create empty directories that users need
 mkdir -p /etc/skel/.cache
@@ -77,11 +66,6 @@ echo '> Setting up root home directory...'
 # Set up root's home with same symlinks
 ln -sf $OMZ_DIR $HOME/.oh-my-zsh
 ln -sf $POSH_THEMES_DIR $HOME/.poshthemes
-
-mkdir -p $HOME/.config/tmux
-ln -sf $TMUX_PLUGINS_DIR $HOME/.config/tmux/plugins
-mkdir -p $HOME/.tmux
-ln -sf $TMUX_PLUGINS_DIR $HOME/.tmux/plugins
 
 mkdir -p $HOME/.cache
 mkdir -p $HOME/.ssh

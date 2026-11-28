@@ -21,7 +21,7 @@ duf -only local
 
 # Clean up
 echo '> Removing unnecessary packages...'
-apt-get remove -y linux-headers-$(uname -r) build-essential make
+apt-get remove -y linux-headers-$(uname -r) build-essential
 apt-get purge -y $(dpkg --list | grep '^rc' | awk '{print $2}')
 
 # Remove any remaining kernel from installation (~400MB)

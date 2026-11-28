@@ -4,6 +4,9 @@ zbox-builder.json
 # Local analysis/scratch reports
 docs/
 
+# Run transcripts and build logs
+runs/
+
 # Packer build output (multi-GB OVA artifacts)
 output-*/
 

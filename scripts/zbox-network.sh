@@ -20,9 +20,7 @@ apt-get install -y \
   mtr-tiny \
   wireguard \
   traceroute \
-  speedometer \
-  bridge-utils \
-  netcat-traditional
+  netcat-openbsd
 
 
 # Install Doggo fancy DNS Client (json output possible, great with jq)

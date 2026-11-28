@@ -241,12 +241,25 @@ EOF
 appliance_config_storage() {
     log "Configuring storage..."
 
+    # Rescan the disk (detect size change)
+    echo 1 > /sys/class/block/sda/device/rescan
+
+    # growpart exits 0 when it can grow, 1 (NOCHANGE) when the partition already fills the disk
+    growpart --dry-run /dev/sda 2 &>/dev/null
+    local can_grow=$?
+    if [[ $can_grow -eq 1 ]]; then
+        log "Nothing to extend: root already uses all of /dev/sda ($(lsblk -dno SIZE /dev/sda | tr -d ' '))."
+        log "Grow the VM disk first, then run: zbox-extend-disk"
+        duf -only local | tee -a $ZBOX_CONFIG_FILE
+        return 0
+    elif [[ $can_grow -ne 0 ]]; then
+        log "Cannot check /dev/sda for free space (growpart exit $can_grow). Exiting..."
+        return 1
+    fi
+
     # Display disk usage before extending partitions
     log "Disk usage before extending partitions:"
     duf -only local | tee -a $ZBOX_CONFIG_FILE
-
-    # Rescan the disk (detect size change)
-    echo 1 > /sys/class/block/sda/device/rescan
 
     # Grow partition 2 on /dev/sda
     if growpart /dev/sda 2; then
