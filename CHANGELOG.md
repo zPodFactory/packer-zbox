@@ -23,6 +23,8 @@ tag, a var file that does not exist yet, and any string from the local `.release
 
 ## [Unreleased]
 
+## [13.8] — 2026-11-28
+
 ### Changed
 
 - **Built on Debian 13.8.** `zbox-13.8.json` takes the 13.8.0 netinst ISO, so a fresh deploy
